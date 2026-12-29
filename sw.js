@@ -1,4 +1,4 @@
-const V='dziennik-3';
+const V='dziennik-4';
 const SHELL=['./','index.html','style.css','dane.js','roznicowanie.js','przesiew.js','app.js','manifest.webmanifest','vendor/qrcode.js','img/ikona.svg','img/ikona-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dziennik-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
